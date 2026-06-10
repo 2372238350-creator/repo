@@ -1,0 +1,19 @@
+LinkList func(LinkList& A)
+{
+  LinkList B = (LinkList)malloc(sizeof(LinkList));
+  B->data=NULL;
+  B->next=NULL;
+  LinkNode *p = A->next,*q;
+  while(p->next->next){
+    q=p->next->next;
+    p->next=q;
+    p=q;
+  }
+  if(A->next->next)
+    p=A->next->next;
+  while(p->next->next!=NULL){
+    q=p->next->next;
+    B->next=q;
+  }
+  return B;
+}
